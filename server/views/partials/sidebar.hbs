@@ -1,0 +1,9 @@
+<nav class="sidebar" aria-label="Documents de l'espace">
+<a class="sidebar-space" href="/espaces/{{space.slug}}/">{{space.name}}</a>
+<form class="sidebar-search" action="/recherche" method="get" role="search">
+<input type="hidden" name="espace" value="{{space.slug}}">
+<label class="visually-hidden" for="space-q">Rechercher dans cet espace</label>
+<input id="space-q" type="search" name="q" placeholder="Rechercher dans cet espace" maxlength="200">
+</form>
+{{> tree items=tree slug=space.slug currentRoute=currentRoute}}
+</nav>

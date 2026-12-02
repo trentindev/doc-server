@@ -1,0 +1,15 @@
+<div class="layout">
+{{> sidebar}}
+<article class="content">
+<nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a> / <span aria-current="page">{{space.name}}</span></nav>
+<h1>{{space.name}}</h1>
+{{#if space.description}}<p class="lead">{{space.description}}</p>{{/if}}
+{{#if space.classes.length}}<p class="space-card-meta">Classes : {{#each space.classes}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</p>{{/if}}
+<h2>Documents</h2>
+{{#if documentCount}}
+{{> tree items=tree slug=space.slug}}
+{{else}}
+<p class="empty">Cet espace ne contient encore aucun document.</p>
+{{/if}}
+</article>
+</div>

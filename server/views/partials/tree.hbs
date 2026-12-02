@@ -1,0 +1,11 @@
+<ul class="tree">
+{{#each items}}
+{{#if (eq type "folder")}}
+<li class="tree-folder"><span class="tree-folder-name">{{name}}</span>
+{{> tree items=children slug=../slug currentRoute=../currentRoute}}
+</li>
+{{else}}
+<li><a href="/espaces/{{../slug}}/{{route}}"{{#if (eq route ../currentRoute)}} aria-current="page"{{/if}}>{{title}}</a></li>
+{{/if}}
+{{/each}}
+</ul>

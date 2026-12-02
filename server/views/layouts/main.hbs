@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} – {{siteName}}</title>
+<script src="/static/js/theme.js"></script>
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="stylesheet" href="/static/css/highlight.css">
+<link rel="stylesheet" href="/custom/custom.css">
+</head>
+<body>
+{{> header}}
+{{#if isDemo}}
+<div class="demo-banner">Version de démonstration : tous les espaces détectés sont publiés, sans administration.</div>
+{{/if}}
+<main class="page">
+{{{body}}}
+</main>
+<footer class="site-footer">{{siteName}} · École Supérieure du Numérique des Landes</footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<div class="content-narrow">
+<h1>Recherche</h1>
+<form class="search-form" action="/recherche" method="get" role="search">
+<label class="visually-hidden" for="search-q">Termes recherchés</label>
+<input id="search-q" type="search" name="q" value="{{q}}" maxlength="200" placeholder="Termes recherchés">
+<label class="visually-hidden" for="search-espace">Espace</label>
+<select id="search-espace" name="espace">
+<option value="">Tous les espaces</option>
+{{#each spaceOptions}}
+<option value="{{slug}}"{{#if selected}} selected{{/if}}>{{name}}</option>
+{{/each}}
+</select>
+<button type="submit">Rechercher</button>
+</form>
+{{#if hasQuery}}
+<p class="search-count">{{results.length}} résultat(s)</p>
+<ol class="search-results">
+{{#each results}}
+<li>
+<a class="search-result-title" href="/espaces/{{spaceSlug}}/{{#unless (eq route "index")}}{{route}}{{/unless}}">{{title}}</a>
+<span class="search-result-space">{{spaceName}}</span>
+<p class="search-result-snippet">{{{snippet}}}</p>
+</li>
+{{/each}}
+</ol>
+{{/if}}
+</div>

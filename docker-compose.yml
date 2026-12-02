@@ -1,0 +1,22 @@
+# Lancement local du MVP de démonstration (D19, D24).
+# Les cours sont montés en lecture seule ; l'application n'écrit que dans /data/application.
+services:
+  app:
+    build: .
+    image: doc-server:local
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DOCS_DIR: /data/documentation
+      DATA_DIR: /data/application
+      PORT: "3000"
+    ports:
+      - "${HOST_BIND:-127.0.0.1}:${HOST_PORT:-3000}:3000"
+    volumes:
+      - "${DOCS_PATH:-../documentation-demo}:/data/documentation:ro"
+      - app-data:/data/application
+    init: true
+    stop_grace_period: 15s
+
+volumes:
+  app-data:

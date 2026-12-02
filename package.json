@@ -1,0 +1,27 @@
+{
+  "name": "doc-server",
+  "version": "0.1.0",
+  "description": "Serveur de documentation Markdown multi-espaces, en lecture seule sur les fichiers.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "server/server.js",
+  "engines": {
+    "node": ">=22.23.5"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch-path=server --watch-path=static server/server.js",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "express-handlebars": "^9.0.6",
+    "highlight.js": "^11.12.0",
+    "markdown-it": "^15.0.3",
+    "markdown-it-anchor": "^10.1.0",
+    "sanitize-html": "^2.18.2",
+    "yaml": "^2.9.1"
+  }
+}

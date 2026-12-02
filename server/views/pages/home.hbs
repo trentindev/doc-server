@@ -1,0 +1,20 @@
+<div class="content-narrow">
+<h1>Espaces de documentation</h1>
+{{#if isEmpty}}
+<p class="empty">Aucun espace n'est disponible pour le moment.</p>
+{{/if}}
+{{#each groups}}
+<section class="class-group">
+<h2>{{name}}</h2>
+<ul class="space-cards">
+{{#each spaces}}
+<li class="space-card">
+<a href="/espaces/{{slug}}/"><span class="space-card-name">{{name}}</span></a>
+{{#if description}}<p>{{description}}</p>{{/if}}
+<p class="space-card-meta">{{documents.length}} document(s){{#if classes.length}} · {{#each classes}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}{{/if}}</p>
+</li>
+{{/each}}
+</ul>
+</section>
+{{/each}}
+</div>

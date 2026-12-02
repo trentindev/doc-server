@@ -1,0 +1,19 @@
+<div class="layout layout-document">
+{{> sidebar}}
+<article class="content">
+<nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a> / <a href="/espaces/{{space.slug}}/">{{space.name}}</a>{{#each breadcrumb}} / <span>{{name}}</span>{{/each}}{{#unless isSpaceHome}} / <span aria-current="page">{{doc.title}}</span>{{/unless}}</nav>
+<div class="markdown-body">
+{{{doc.html}}}
+</div>
+</article>
+{{#if doc.headings.length}}
+<aside class="toc" aria-label="Sur cette page">
+<p class="toc-title">Sur cette page</p>
+<ul>
+{{#each doc.headings}}
+<li class="toc-level-{{level}}"><a href="#{{id}}">{{text}}</a></li>
+{{/each}}
+</ul>
+</aside>
+{{/if}}
+</div>
